@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:souqna/core/constants/app_colors.dart';
 import 'package:souqna/core/constants/app_text_styles.dart';
 import 'package:souqna/core/router/app_router.dart';
+import 'package:souqna/features/products/cubit/products_cubit.dart';
 
 class MainNavigationShell extends StatefulWidget {
   const MainNavigationShell({super.key, required this.navigationShell});
@@ -73,8 +75,13 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
 
           child: Center(
             child: GestureDetector(
-              onTap: () {
-                context.push(AppRouter.addEditProduct);
+              onTap: () async {
+                final saved = await context.push(AppRouter.addEditProduct);
+                if (saved != true || !mounted) return;
+                context.read<ProductsCubit>().fetchProducts();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Product saved successfully')),
+                );
               },
               child: Container(
                 decoration: BoxDecoration(

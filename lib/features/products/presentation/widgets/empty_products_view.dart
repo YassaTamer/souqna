@@ -9,31 +9,34 @@ class EmptyProductsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Column(
-        children: [
-          Gap(32),
+      child: Padding(
+        padding: const EdgeInsets.all(24.0),
+        child: Column(
+          children: [
+            Gap(32),
 
-          Image.asset(
-            'assets/images/Empty products illustration.png',
-            height: 128,
-            width: 128,
-          ),
-          Gap(32),
-          Text('No products yet', style: AppTextStyles.h2),
-          Gap(16),
-          Text(
-            'Start selling by adding your first product',
-            style: AppTextStyles.caption,
-          ),
+            Image.asset(
+              'assets/images/Empty products illustration.png',
+              height: 128,
+              width: 128,
+            ),
+            Gap(32),
+            Text('No products yet', style: AppTextStyles.h2),
+            Gap(16),
+            Text(
+              'Start selling by adding your first product',
+              style: AppTextStyles.caption,
+            ),
 
-          Spacer(),
+            Spacer(),
 
-          AppButton(
-            label: 'Add Your First Product',
-            onPressed: onAddProduct,
-            height: 56,
-          ),
-        ],
+            AppButton(
+              label: 'Add Your First Product',
+              onPressed: onAddProduct,
+              height: 56,
+            ),
+          ],
+        ),
       ),
     );
   }

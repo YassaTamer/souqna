@@ -5,7 +5,7 @@ import 'package:flutter_gap/flutter_gap.dart';
 import 'package:intl/intl.dart';
 import 'package:souqna/core/constants/app_colors.dart';
 import 'package:souqna/core/constants/app_text_styles.dart';
-import 'package:souqna/features/home/cubit/products_cubit.dart';
+import 'package:souqna/features/products/cubit/products_cubit.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

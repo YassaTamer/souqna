@@ -42,7 +42,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 final profile = state.profile;
                 return SingleChildScrollView(
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 24, 24, AppSizes.bottomNavClearance),
+                    padding: const EdgeInsets.fromLTRB(
+                      24,
+                      24,
+                      24,
+                      AppSizes.bottomNavClearance,
+                    ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [

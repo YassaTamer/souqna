@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:souqna/features/home/data/models/product_model.dart';
+import 'package:souqna/features/products/data/models/product_model.dart';
 import 'package:souqna/features/products/presentation/widgets/product_list_tile.dart';
 
 class ProductsListView extends StatelessWidget {

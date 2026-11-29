@@ -6,7 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:souqna/core/constants/app_colors.dart';
 import 'package:souqna/core/constants/app_text_styles.dart';
 import 'package:souqna/core/widgets/app_button.dart';
-import 'package:souqna/features/home/data/models/product_model.dart';
+import 'package:souqna/features/products/data/models/product_model.dart';
 
 class ProductListTile extends StatelessWidget {
   const ProductListTile({

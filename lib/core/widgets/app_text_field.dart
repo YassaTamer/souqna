@@ -35,7 +35,7 @@ class AppTextField extends StatelessWidget {
         Gap(8),
         TextFormField(
           validator: validator,
-          maxLines: maxLines,
+          maxLines: obscureText ? 1 : (maxLines ?? 1),
           minLines: minLines,
           textInputAction: textInputAction,
           keyboardType: keyboardType,

@@ -24,10 +24,19 @@ class ProductModel {
       sellerId: json['seller_id'],
       title: json['title'],
       price: (json['price'] as num).toDouble(),
-      images: List<String>.from(json['images']),
+      images: List<String>.from(json['images'] ?? []),
       status: json['status'],
       description: json['description'],
       category: json['category'],
     );
   }
+  // Map<String, dynamic> toJson() {
+  //   return {
+  //     'title': title,
+  //     'description': description,
+  //     'price': price,
+  //     'category': category,
+  //     'images': images,
+  //   };
+  // }
 }

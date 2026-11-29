@@ -6,9 +6,11 @@ import 'package:souqna/features/auth/presentation/screens/forgot_password_screen
 import 'package:souqna/features/auth/presentation/screens/login_screen.dart';
 import 'package:souqna/features/auth/presentation/screens/otp_verification_screen.dart';
 import 'package:souqna/features/auth/presentation/screens/register_screen.dart';
-import 'package:souqna/features/home/cubit/products_cubit.dart';
-import 'package:souqna/features/home/data/models/product_model.dart';
-import 'package:souqna/features/home/data/repositories/product_repository.dart';
+import 'package:souqna/features/products/cubit/my_products_cubit.dart';
+import 'package:souqna/features/products/cubit/product_form_cubit.dart';
+import 'package:souqna/features/products/cubit/products_cubit.dart';
+import 'package:souqna/features/products/data/models/product_model.dart';
+import 'package:souqna/features/products/data/repositories/product_repository.dart';
 import 'package:souqna/features/home/presentation/screens/home_screen.dart';
 import 'package:souqna/features/main_navigation/presentation/screens/main_navigation_shell.dart';
 import 'package:souqna/features/onboarding/presentation/screens/onboarding_screen.dart';
@@ -76,7 +78,11 @@ final GoRouter appRouter = GoRouter(
       path: AppRouter.addEditProduct,
       builder: (context, state) {
         final product = state.extra as ProductModel?;
-        return AddEditProductScreen(product: product,);
+        return BlocProvider(
+          create: (context) =>
+              ProductFormCubit(product: product, ProductRepository()),
+          child: AddEditProductScreen(product: product),
+        );
       },
     ),
     // GoRoute(
@@ -138,7 +144,11 @@ final GoRouter appRouter = GoRouter(
               routes: [
                 GoRoute(
                   path: AppRouter.myListingsSegment,
-                  builder: (context, state) => MyListingsScreen(),
+                  builder: (context, state) => BlocProvider(
+                    create: (context) =>
+                        MyProductsCubit(ProductRepository())..fetchMyProducts(),
+                    child: MyListingsScreen(),
+                  ),
                 ),
               ],
             ),
