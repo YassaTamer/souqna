@@ -76,9 +76,10 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
           child: Center(
             child: GestureDetector(
               onTap: () async {
+                final productsCubit = context.read<ProductsCubit>();
                 final saved = await context.push(AppRouter.addEditProduct);
-                if (saved != true || !mounted) return;
-                context.read<ProductsCubit>().fetchProducts();
+                if (saved != true || !context.mounted) return;
+                productsCubit.fetchProducts();
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(content: Text('Product saved successfully')),
                 );
@@ -121,9 +122,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
       },
       child: Column(
         mainAxisSize: MainAxisSize.min,
-
         children: [
-          //Icon(icon, color: isSelected ? AppColors.primary : AppColors.muted),
           AnimatedScale(
             scale: isSelected ? 1.2 : 1.0,
             duration: const Duration(milliseconds: 200),

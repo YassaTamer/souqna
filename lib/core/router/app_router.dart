@@ -6,6 +6,10 @@ import 'package:souqna/features/auth/presentation/screens/forgot_password_screen
 import 'package:souqna/features/auth/presentation/screens/login_screen.dart';
 import 'package:souqna/features/auth/presentation/screens/otp_verification_screen.dart';
 import 'package:souqna/features/auth/presentation/screens/register_screen.dart';
+import 'package:souqna/features/orders/cubit/orders_cubit.dart';
+import 'package:souqna/features/orders/data/repositories/order_repository.dart';
+import 'package:souqna/features/orders/presentation/screens/order_details_screen.dart';
+import 'package:souqna/features/orders/presentation/screens/orders_screen.dart';
 import 'package:souqna/features/products/cubit/my_products_cubit.dart';
 import 'package:souqna/features/products/cubit/product_form_cubit.dart';
 import 'package:souqna/features/products/cubit/products_cubit.dart';
@@ -97,6 +101,10 @@ final GoRouter appRouter = GoRouter(
           providers: [
             BlocProvider(
               create: (context) =>
+                  OrdersCubit(OrderRepository())..fetchOrders(),
+            ),
+            BlocProvider(
+              create: (context) =>
                   ProductsCubit(ProductRepository())..fetchProducts(),
             ),
             BlocProvider(
@@ -131,7 +139,15 @@ final GoRouter appRouter = GoRouter(
           routes: [
             GoRoute(
               path: AppRouter.orders,
-              builder: (context, state) => const _OrdersPlaceholder(),
+              builder: (context, state) => const OrdersScreen(),
+              routes: [
+                GoRoute(
+                  path: ':orderId',
+                  builder: (context, state) => OrderDetailsScreen(
+                    orderId: state.pathParameters['orderId']!,
+                  ),
+                ),
+              ],
             ),
           ],
         ),
@@ -171,14 +187,14 @@ class _SearchPlaceholder extends StatelessWidget {
   }
 }
 
-class _OrdersPlaceholder extends StatelessWidget {
-  const _OrdersPlaceholder();
+// class _OrdersPlaceholder extends StatelessWidget {
+//   const _OrdersPlaceholder();
 
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      color: Colors.green,
-      child: const Center(child: Text('Orders')),
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     return Container(
+//       color: Colors.green,
+//       child: const Center(child: Text('Orders')),
+//     );
+//   }
+// }
