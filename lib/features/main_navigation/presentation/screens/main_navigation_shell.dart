@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:souqna/core/constants/app_colors.dart';
 import 'package:souqna/core/constants/app_text_styles.dart';
 import 'package:souqna/core/router/app_router.dart';
+import 'package:souqna/features/orders/cubit/orders_cubit.dart';
+import 'package:souqna/features/orders/data/models/order_status.dart';
 import 'package:souqna/features/products/cubit/products_cubit.dart';
 
 class MainNavigationShell extends StatefulWidget {
@@ -17,6 +19,13 @@ class MainNavigationShell extends StatefulWidget {
 class _MainNavigationShellState extends State<MainNavigationShell> {
   @override
   Widget build(BuildContext context) {
+    final pendingIncoming = context.select<OrdersCubit, int>((cubit) {
+      final state = cubit.state;
+      if (state is! OrdersLoaded) return 0;
+      return state.sellerOrders
+          .where((order) => order.status == OrderStatus.pending)
+          .length;
+    });
     return Stack(
       children: [
         Scaffold(
@@ -56,6 +65,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
                       icon: Icons.receipt_long_outlined,
                       label: 'Orders',
                       index: 2,
+                      badge: pendingIncoming,
                     ),
                     _buildNavItem(
                       icon: Icons.person_outline,
@@ -111,6 +121,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
     required IconData icon,
     required String label,
     required int index,
+    int badge = 0,
   }) {
     final bool isSelected = widget.navigationShell.currentIndex == index;
     return GestureDetector(
@@ -127,9 +138,14 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
             scale: isSelected ? 1.2 : 1.0,
             duration: const Duration(milliseconds: 200),
             curve: Curves.easeOut,
-            child: Icon(
-              icon,
-              color: isSelected ? AppColors.primary : AppColors.muted,
+            child: Badge(
+              isLabelVisible: badge > 0,
+              label: Text('$badge'),
+              backgroundColor: AppColors.error,
+              child: Icon(
+                icon,
+                color: isSelected ? AppColors.primary : AppColors.muted,
+              ),
             ),
           ),
           Text(
